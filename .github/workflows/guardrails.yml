@@ -1,0 +1,23 @@
+name: Guardrails
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run repository guardrails
+        run: ./scripts/check.sh
+      - name: Smoke-test global installer in isolated HOME
+        run: |
+          tmp_home="$(mktemp -d)"
+          HOME="$tmp_home" ./install.sh
+          HOME="$tmp_home" ./install.sh --check
+          # Verify idempotent re-run preserves private notes below markers
+          printf '\n## Machine-local test note\n- keep-me\n' >> "$tmp_home/.agents/AGENTS.md"
+          HOME="$tmp_home" ./install.sh
+          grep -q "keep-me" "$tmp_home/.agents/AGENTS.md"

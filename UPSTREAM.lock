@@ -1,0 +1,11 @@
+# Pinned upstream commits audited into this repository.
+# Update deliberately via ./scripts/sync-upstreams.sh and verify with ./scripts/check.sh.
+
+TSTACK_REPO="https://github.com/t3dotgg/tstack.git"
+TSTACK_SHA="b4260d887cf22bd26617cdf86847138577d46414"
+TSTACK_UNTOUCHED="babysit-pr catch-up file-pr modernize takeover"
+TSTACK_PATCHED="council full-send full-stop leaving-pr-comments sol-loop"
+
+DESLOP_REPO="https://github.com/gwevans/skills.git"
+DESLOP_SHA="b9296ab9d1942c5ea7e2530baeac0cffe8d4a2ea"
+DESLOP_PATH="skills/deslop-ui"
