@@ -1,45 +1,29 @@
-> **Agent?** Read and follow [`INSTALL.md`](INSTALL.md).
+# Agent Bootstrap (`themodev/tstack`)
 
-# themodev/tstack
+Execute in order. Do not clone inside a project workspace.
 
-Amine's personal agent setup for [T3 Code](https://github.com/pingdotgg/t3code), Antigravity, and
-Claude Code — built on [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack),
-[`gwevans/skills`](https://github.com/gwevans/skills/tree/main/skills/deslop-ui), and Poteto's
-lean-root / progressive-disclosure workflow.
-
-## Quick start (paste to any agent)
-
-```text
-Set up this machine from https://github.com/themodev/tstack
-```
-
-Or run manually:
-
+## 1. Sync repo
 ```bash
-git clone https://github.com/themodev/tstack.git ~/.tstack
-~/.tstack/install.sh
-~/.tstack/install.sh --check
+if [ -d "$HOME/.tstack/.git" ]; then
+  git -C "$HOME/.tstack" pull --ff-only
+else
+  git clone https://github.com/themodev/tstack.git "$HOME/.tstack"
+fi
 ```
 
-## What's inside
+## 2. Install globally
+```bash
+"$HOME/.tstack/install.sh"
+```
+Splices `config/AGENTS.md` into `~/.agents/AGENTS.md` (preserving private notes below `<!-- amine-agents:end -->`), backs up regular files before symlinking `~/.claude/CLAUDE.md` and `~/.gemini/config/AGENTS.md`, links `skills/*` into `~/.agents/skills`, `~/.claude/skills`, and `~/.gemini/config/skills`, and links `config/rules/ui.md` into `~/.claude/rules/ui.md`.
+Use `--project <dir>` (skills only; add `--with-agents` only if asked) only when explicitly asked to install into a repo.
 
-- **`config/AGENTS.md`** — ultra-lean (~49 lines / <4 KB) global defaults: Claude + Gemini model
-  roster, discovery-first Executor MCP pointer, hard safety boundaries, and deterministic ambient
-  skill triggers.
-- **`config/rules/ui.md`** — path-scoped UI rule (`*.tsx`, `*.jsx`, `*.css`, `*.html`, `*.svelte`,
-  `*.vue`) ensuring `deslop-ui` always fires on UI edits.
-- **`skills/` (11 skills):**
-  - 5 untouched upstream `t3dotgg/tstack` skills: `babysit-pr`, `catch-up`, `file-pr`, `modernize`,
-    `takeover`
-  - 5 role-referenced `tstack` skills (no OpenAI/Sol, single roster in `AGENTS.md`, bounded loops,
-    mechanical Clauderail script): `sol-loop`, `council`, `leaving-pr-comments`, `full-send`,
-    `full-stop`
-  - Vendored MIT `deslop-ui` (pinned SHA in [`UPSTREAM.lock`](UPSTREAM.lock))
-- **`personal-skills/` (5 skills):** `ui-craft`, `wave-orchestrate`, `boat-sandbox`, `reflect`,
-  `mcp-authoring`
-- **`scripts/check.sh` & `.github/workflows/guardrails.yml`** — CI checks enforcing the `AGENTS.md`
-  line/byte cap, banned-model lint, frontmatter validity, executable scripts, and secret scanning.
+## 3. Wire `executor` MCP (if missing)
+- **T3 Code:** call `t3_mcp_server_update` for `executor` → `https://mcp.executor.sh/mcp` (never edit `settings.json`); prompt user for OAuth if required.
+- **Claude Code CLI:** `claude mcp add --transport http executor https://mcp.executor.sh/mcp`.
 
-## Credits & license
-
-MIT — see [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+## 4. Verify & report
+```bash
+"$HOME/.tstack/install.sh" --check
+```
+Reply with a short receipt: commit SHA, skill count, broken links (`0`), git/`gh` readiness, and any shadow repo `AGENTS.md`/skill copies (ask before removing). Tell user to start a fresh thread or reload skills.
