@@ -11,7 +11,7 @@ Only persist rules that are high-signal (reliably missed without it), high-frequ
 
 ## Routing Order (Highest Leverage First)
 1. **Code/check:** Prefer types, architecture, a lint rule with an actionable fix message, or a boundary test (`architecture.test.ts`) over prose.
-2. **Repo invariant:** Add one terse bullet below `<!-- amine-agents:end -->` in repo `AGENTS.md` (keep `<= 24 KB`; tighten or delete an older line when adding one).
+2. **Repo invariant:** Add one terse, project-specific bullet to repo `AGENTS.md` (below `<!-- amine-agents:end -->` if present; keep `<= 24 KB`, tightening or deleting an older line when adding one) and ensure repo `CLAUDE.md` exists with `@AGENTS.md` so Claude Code loads it too. Track both in git so worktrees inherit them.
 3. **Repo skill:** Put multi-step domain playbooks in `<repo>/.agents/skills/<domain>/SKILL.md` (symlink `.claude/skills/<domain>`). For multi-surface apps, scaffold `<repo>/.agents/skills/verify-<app>/` per [`references/verify-app-template.md`](references/verify-app-template.md).
 4. **Private machine/account notes:** Never write private project names, hostnames, IDs, preview URLs, or secrets into `~/.tstack`. Append machine-local notes **below `<!-- amine-agents:end -->` in `~/.agents/AGENTS.md`** (loaded by Claude + Gemini, preserved by `install.sh`).
 
